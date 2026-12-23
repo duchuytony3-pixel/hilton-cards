@@ -12,49 +12,31 @@ content:
       primary: code
       fields:
         - code
-        - first
-        - second
+        - titleVi
+        - titleEn
         - image
         - shareTitle
         - date
       search:
         - code
-        - first
-        - second
+        - titleVi
+        - titleEn
+        - noteVi
+        - noteEn
         - shareTitle
       sort:
         - date
         - code
-        - first
-        - second
+        - titleVi
+        - titleEn
       default:
         sort: date
         order: desc
     fields:
-      - name: code
-        label: Mã thiệp
-        type: string
-        required: true
-        description: "VD: mai-nam-01. Chỉ dùng chữ thường không dấu, số và dấu gạch
-          ngang. Giữ nguyên sau khi gửi link."
-        pattern:
-          regex: ^[a-z0-9]+(-[a-z0-9]+)*$
-          message: Nhập mã như mai-nam-01
-      - name: first
-        label: Tên người thứ nhất
-        type: string
-        required: true
-      - name: second
-        label: Tên người thứ hai
-        type: string
       - name: titleVi
         label: Tiêu đề tiếng Việt
         type: string
         default: Chúc mừng hạnh phúc!
-      - name: titleEn
-        label: Tiêu đề tiếng Anh
-        type: string
-        default: Congratulations!
       - name: noteVi
         label: Lời chúc tiếng Việt
         type: text
@@ -62,21 +44,39 @@ content:
           bạn đã tìm được một người có trái tim đẹp như bạn. Chúng mình rất vui
           cho hai bạn và háo hức chờ xem những điều tuyệt vời đang đón đợi cả
           hai!
+      - name: titleEn
+        label: Tiêu đề tiếng Anh
+        type: string
+        default: Congratulations!
       - name: noteEn
         label: Lời chúc tiếng Anh
         type: text
         default: You’ve always been a source of love and kindness, and now you’ve found
           someone who matches your amazing heart. We’re so happy for you, and we
           can’t wait to see what your future holds together!
+      - name: code
+        label: Mã thiệp
+        type: string
+        required: true
+        description: Giữ nguyên mã khi chỉnh sửa. Khi tạo thiệp mới, nhập mã riêng như
+          loi-chuc-01.
+        pattern:
+          regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+          message: Nhập mã như mai-nam-01
       - name: shareTitle
         label: Tiêu đề khi gửi link
         type: string
         default: Happy Engagement
+        description: Tiêu đề trong bản xem trước khi gửi link. Tiêu đề trên thiệp nằm ở
+          đầu biểu mẫu.
       - name: description
         label: Mô tả khi gửi link
         type: text
         default: We’re so happy for you, and we can’t wait to see what your future holds
           together!
+      - name: image
+        label: Ảnh chia sẻ
+        type: image
       - name: rain
         label: Hiệu ứng giọt nước
         type: boolean
@@ -89,9 +89,6 @@ content:
           values:
             - vi
             - en
-      - name: image
-        label: Ảnh chia sẻ
-        type: image
       - name: date
         type: date
         label: Ngày gửi
@@ -133,3 +130,4 @@ content:
         label: Màu giấy (#fffcf5)
         type: string
         required: true
+

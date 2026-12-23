@@ -16,10 +16,10 @@ for(const f of ['app.js','style.css'])fs.copyFileSync('template/'+f,stage+'/'+f)
 let links=[]
 for(const file of fs.readdirSync('cards').filter(n=>n.endsWith('.json'))){
  const c=json('cards/'+file),id=file.slice(0,-5)
- if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)||!c.first?.trim()||id!==c.code)throw Error('Kiểm tra mã thiệp và tên trong '+file)
+ if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)||id!==c.code)throw Error('Kiểm tra mã thiệp trong '+file)
  const title=esc(c.shareTitle||'Happy Engagement'),desc=esc(c.description||c.noteEn||''),img=new URL(asset(c.image||theme.preview),root).href
  const data=JSON.stringify({code:id,en:[c.titleEn||'Congratulations!',c.noteEn||''],language:c.language||'vi',rain:c.rain!==false}).replaceAll('<','\\u003c')
- const vars={names:[c.first,c.second].filter(Boolean).map(esc).join(' <em>&amp;</em> '),titleVi:esc(c.titleVi||'Chúc mừng!'),noteVi:esc(c.noteVi||''),logo:asset(theme.logo),logoName:esc(theme.logoName),blue:asset(theme.blue),white:asset(theme.white),data}
+ const vars={titleVi:esc(c.titleVi||'Chúc mừng!'),noteVi:esc(c.noteVi||''),logo:asset(theme.logo),logoName:esc(theme.logoName),blue:asset(theme.blue),white:asset(theme.white),data}
  const url=root+'cards/'+id+'/'
  links.push(url)
  for(let route of ['cards/'+id,...id==='engagement'?['','engagement']:[]]){
@@ -45,3 +45,4 @@ fs.writeFileSync(stage+'/.nojekyll','')
 fs.renameSync(stage,'dist')
 console.log(links.join('\n'))
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,links.map(x=>'- <'+x+'>').join('\n'))
+
