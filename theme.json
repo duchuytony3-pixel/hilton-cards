@@ -1,0 +1,10 @@
+{
+  "logo": "/assets/hilton.png",
+  "logoName": "Hilton",
+  "blue": "/assets/uploads/blue.webp",
+  "white": "/assets/uploads/white.webp",
+  "background": "/assets/uploads/palace.webp",
+  "preview": "/assets/hilton-saigon-night.jpg",
+  "ink": "#152846",
+  "paper": "#fffcf5"
+}

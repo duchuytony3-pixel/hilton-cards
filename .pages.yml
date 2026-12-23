@@ -1,0 +1,135 @@
+media:
+  input: assets
+  output: /assets
+content:
+  - name: cards
+    label: Thiệp chúc mừng
+    type: collection
+    path: cards
+    format: json
+    filename: "{fields.code}.json"
+    view:
+      primary: code
+      fields:
+        - code
+        - first
+        - second
+        - image
+        - shareTitle
+        - date
+      search:
+        - code
+        - first
+        - second
+        - shareTitle
+      sort:
+        - date
+        - code
+        - first
+        - second
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: code
+        label: Mã thiệp
+        type: string
+        required: true
+        description: "VD: mai-nam-01. Chỉ dùng chữ thường không dấu, số và dấu gạch
+          ngang. Giữ nguyên sau khi gửi link."
+        pattern:
+          regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+          message: Nhập mã như mai-nam-01
+      - name: first
+        label: Tên người thứ nhất
+        type: string
+        required: true
+      - name: second
+        label: Tên người thứ hai
+        type: string
+      - name: titleVi
+        label: Tiêu đề tiếng Việt
+        type: string
+        default: Chúc mừng hạnh phúc!
+      - name: titleEn
+        label: Tiêu đề tiếng Anh
+        type: string
+        default: Congratulations!
+      - name: noteVi
+        label: Lời chúc tiếng Việt
+        type: text
+        default: Bạn luôn dành cho mọi người thật nhiều yêu thương và sự tử tế. Giờ đây,
+          bạn đã tìm được một người có trái tim đẹp như bạn. Chúng mình rất vui
+          cho hai bạn và háo hức chờ xem những điều tuyệt vời đang đón đợi cả
+          hai!
+      - name: noteEn
+        label: Lời chúc tiếng Anh
+        type: text
+        default: You’ve always been a source of love and kindness, and now you’ve found
+          someone who matches your amazing heart. We’re so happy for you, and we
+          can’t wait to see what your future holds together!
+      - name: shareTitle
+        label: Tiêu đề khi gửi link
+        type: string
+        default: Happy Engagement
+      - name: description
+        label: Mô tả khi gửi link
+        type: text
+        default: We’re so happy for you, and we can’t wait to see what your future holds
+          together!
+      - name: rain
+        label: Hiệu ứng giọt nước
+        type: boolean
+        default: true
+      - name: language
+        label: Ngôn ngữ mở đầu
+        type: select
+        default: vi
+        options:
+          values:
+            - vi
+            - en
+      - name: image
+        label: Ảnh chia sẻ
+        type: image
+      - name: date
+        type: date
+        label: Ngày gửi
+        description: Chỉ dùng để sắp xếp trong Pages CMS. Không hiện trên thiệp.
+  - name: theme
+    label: Giao diện chung
+    type: file
+    path: theme.json
+    fields:
+      - name: logo
+        label: Logo
+        type: image
+        required: true
+      - name: logoName
+        label: Tên thương hiệu
+        type: string
+        required: true
+      - name: blue
+        label: Hoa xanh
+        type: image
+        required: true
+      - name: white
+        label: Hoa trắng
+        type: image
+        required: true
+      - name: background
+        label: Nền bên ngoài
+        type: image
+        required: true
+      - name: preview
+        label: Ảnh chia sẻ mặc định
+        type: image
+        required: true
+      - name: ink
+        label: Màu chữ (#152846)
+        type: string
+        required: true
+      - name: paper
+        label: Màu giấy (#fffcf5)
+        type: string
+        required: true

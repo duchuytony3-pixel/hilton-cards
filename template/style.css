@@ -1,0 +1,40 @@
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:linear-gradient(#080e25b8,#080d24db),var(--back) center 38%/cover fixed;color:var(--ink);font-family:"Cormorant Garamond",serif}
+main{width:min(100%,max(470px,68svh),680px);min-height:100svh;container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--paper) 28%,#f5f1e7 100%);box-shadow:0 0 70px #030a20a6;display:grid;align-items:center;text-align:center}
+main:before{content:"";position:absolute;inset:2.8%;border:1px solid #b6975459;outline:1px solid #b6975433;outline-offset:4px;pointer-events:none}
+.foil{position:absolute;inset:0;pointer-events:none;z-index:-1}.foil i{position:absolute;background:linear-gradient(125deg,#9e762b,#f6da87 55%,#bd8936);clip-path:polygon(15% 0,90% 11%,100% 75%,68% 100%,0 70%)}
+.flowers{position:absolute;width:100%;height:100cqw;pointer-events:none;z-index:-1;left:0}.top{top:0}.bottom{bottom:0;transform:rotate(180deg) scaleX(.98)}
+.flowers img{position:absolute;filter:drop-shadow(0 5px 6px #11234322)}
+.flowers img:nth-child(1){width:34%;right:27%;top:-19%;transform:rotate(-40deg)}
+.flowers img:nth-child(2){width:41%;right:-6%;top:-14%;transform:rotate(40deg)}
+.flowers img:nth-child(3){width:29%;top:12%;right:-12%;transform:rotate(25deg)}
+.flowers img:nth-child(4){width:18%;top:-4%;right:28%;transform:rotate(-75deg)}
+.bottom img:nth-child(2){transform:rotate(155deg)}
+article{padding:32cqw 4cqw 35cqw;animation:show 1.15s ease-out both}
+.heart{color:#aa8641;width:12cqw;display:block;margin:auto auto 4cqw;stroke-dasharray:220;animation:draw 2s ease-out}
+h1{font:400 10.7cqw/1.35 "Great Vibes",cursive;margin:0;color:#1c3866;white-space:normal;text-wrap:balance}
+h1:lang(en){font-size:13.5cqw}
+h2{font:400 5.35cqw/1.4 "Cormorant Garamond",serif;margin:3cqw 0 0}
+em{font:400 6.5cqw "Great Vibes";padding:0 1cqw;color:#967031}
+.rule{display:flex;gap:12px;justify-content:center;align-items:center;margin:3.6cqw auto;color:#ac8845;font-size:14px}
+.rule:before,.rule:after{content:"";width:13cqw;height:1px;background:#c9af79}
+p{margin:auto;font:400 clamp(17px,4.25cqw,24px)/1.47 "Cormorant Garamond",serif;width:76cqw;text-wrap:pretty}
+footer{position:absolute;bottom:9%;left:34%;right:8%;font-size:clamp(15px,4cqw,22px);letter-spacing:.11em}footer i{color:#957137}
+button{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));border:1px solid #fff9;border-radius:20px;background:#101d39ee;color:white;width:44px;height:31px;letter-spacing:.08em;font:12px "Be Vietnam Pro",sans-serif;cursor:pointer}button:before{content:"";position:absolute;inset:-7px 0}
+@keyframes draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}@keyframes show{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:540px){main{width:100%}body{background:#faf7ee}}
+footer{left:27%;right:8%;bottom:6.5%;display:flex;justify-content:center}
+footer img{width:clamp(108px,28cqw,162px);height:auto}
+p{width:78cqw;text-wrap:balance}
+button{z-index:12}
+.frozen,.water{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.frozen{filter:grayscale(1) brightness(.87);animation:gray .27s ease both}
+.frozen main{width:100%;height:100%;box-shadow:none}
+.frozen *,.water *{animation:none!important}
+.water{z-index:4}
+.water i{position:absolute;top:0;width:13px;height:19px;border-radius:65% 35% 65% 35%;background:radial-gradient(circle at 33% 33%,#fff 6%,#bedcff99 25%,#376296bb 72%,#eefaff);box-shadow:1px 3px 6px #12244540;transform:translateY(-30px) rotate(-45deg)}
+.water b{position:absolute;border:1.5px solid #fff;box-shadow:0 0 4px #55759999,inset 0 0 5px #8fbbd8;border-radius:50%;width:48px;height:48px;margin:-24px;opacity:0}
+@keyframes gray{from{filter:grayscale(0)}to{filter:grayscale(1) brightness(.87)}}
+
+
+h1,h2,p{overflow-wrap:anywhere}p{white-space:pre-line}footer{bottom:6cqw}article{padding-bottom:42cqw}
